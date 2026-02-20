@@ -1,8 +1,7 @@
 package com.authservices.Entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UuidGenerator;
@@ -20,6 +19,9 @@ import java.time.LocalDateTime;
 )
 @Getter
 @Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class RefreshToken {
 
     @Id
@@ -41,7 +43,7 @@ public class RefreshToken {
     @Column(name = "is_revoked", nullable = false)
     private boolean revoked = false;
 
-    @JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "device_info", columnDefinition = "JSON")
     private String deviceInfo;
 

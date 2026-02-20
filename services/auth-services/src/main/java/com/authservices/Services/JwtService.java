@@ -110,4 +110,16 @@ public class JwtService {
                 .compact();
     }
 
+    public Date getExpiryDateFromToken(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
+
+    public String getRefreshTokenHash(String token) {
+        return extractClaim(token, Claims::getSubject);
+    }
+    public Date getRefreshTokenExpiryDate(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
+
+
 }

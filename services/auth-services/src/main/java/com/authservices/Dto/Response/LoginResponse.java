@@ -3,6 +3,7 @@ package com.authservices.Dto.Response;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.Date;
 import java.util.Set;
 
 @Data
@@ -11,7 +12,7 @@ public class LoginResponse {
     private String accessToken;
     private String refreshToken;
     private String tokenType;
-    private Long expiresIn;
+    private Date expiresIn;
     private UserInfo user;
 
     @Data
